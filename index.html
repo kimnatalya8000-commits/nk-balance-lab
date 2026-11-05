@@ -22,6 +22,9 @@ p{margin:0 0 14px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--sd);color:#fff;text-decoration:none;padding:16px 30px;border-radius:999px;font-weight:700;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 22px rgba(91,106,82,.35)}
 :root:not([data-theme="light"]) .btn{color:#1d1a17}
 .btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--sd);box-shadow:none;border:2px solid var(--sd);margin-left:6px}
+:root:not([data-theme="light"]) .btn.ghost{color:var(--sd)}
+.hero .btn{margin-bottom:8px}
 .btn:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 .hero{position:relative;padding:34px 0 50px;overflow:hidden}
 .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.85;z-index:0}
@@ -96,7 +99,7 @@ footer a{color:inherit}
 <div class="chips"><span class="chip">20–30 минут</span><span class="chip">1 тренировка бесплатно</span></div>
 <h1>Пилатес дома: <em>лёгкость</em> в теле за 7 дней</h1>
 <p class="lead">Короткие тренировки на русском, по одной на каждый день. Понятно с нуля. По желанию — гайд по сбалансированному питанию.</p>
-<a class="btn" href="#buy">Выбрать вариант →</a>
+<a class="btn" href="https://t.me/NKBalanceLabBot?start=free" target="_blank" rel="noopener">Бесплатная тренировка →</a> <a class="btn ghost" href="#buy">Тарифы</a>
 <div class="note">Пробная тренировка бесплатная. Платные варианты от 555 ₽, оплата разовая.</div>
 </div>
 </header>
@@ -124,6 +127,7 @@ footer a{color:inherit}
 <li><div><b>Верх + глубокий кор</b></div></li>
 <li><div><b>Возвращение к себе</b></div></li>
 </ol>
+<p style="margin-top:22px"><a class="btn" href="https://t.me/NKBalanceLabBot?start=free" target="_blank" rel="noopener">Получить бесплатную тренировку</a></p>
 </div></section>
 
 <section style="padding-top:0"><div class="w rv">
