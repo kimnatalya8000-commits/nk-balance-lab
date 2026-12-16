@@ -1,0 +1,305 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#f5f3ed">
+
+<title>NK Balance Lab — Личный кабинет</title>
+
+<style>
+
+:root{--bg:#f5f3ed;--card:#fffefa;--ink:#292c27;--muted:#85877d;--green:#78836a;--line:#e7e5dc}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+
+header{padding:28px 22px 18px;display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-family:Georgia,serif;font-size:19px;letter-spacing:2px}
+
+button{font:inherit;cursor:pointer}
+
+.lang{border:1px solid var(--line);background:transparent;border-radius:20px;padding:8px 13px;color:var(--ink)}
+
+main{max-width:760px;margin:auto;padding:12px 20px 100px}
+
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+
+h1{font:normal 38px Georgia,serif;line-height:1.15;margin:12px 0}
+
+.subtitle{color:var(--muted);font-size:14px;line-height:1.6}
+
+.hero{background:#e8e9df;border-radius:22px;padding:27px 23px;margin:18px 0}
+
+.hero .number{font:48px Georgia,serif;margin:12px 0}
+
+.progress{height:6px;background:#d4d7ca;border-radius:10px;overflow:hidden;margin-top:18px}
+
+.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+
+.section-title{font:normal 25px Georgia,serif;margin:30px 0 15px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;min-height:130px}
+
+.tile .symbol{font-size:22px}
+
+.tile h3{font:normal 19px Georgia,serif;margin:15px 0 6px}
+
+.tile p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:12px}
+
+.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+
+.task:last-child{border:0}
+
+.task input{accent-color:var(--green);width:19px;height:19px}
+
+.task label{font-size:14px;line-height:1.4;flex:1}
+
+.task input:checked+label{text-decoration:line-through;color:var(--muted)}
+
+nav{position:fixed;bottom:0;left:0;right:0;background:#fbfaf6;border-top:1px solid var(--line);display:flex;justify-content:center;gap:0;padding:10px 5px max(12px,env(safe-area-inset-bottom))}
+
+nav button{flex:1;max-width:150px;border:0;background:transparent;color:var(--muted);font-size:11px;padding:8px 2px}
+
+nav button.active{color:var(--green);font-weight:bold}
+
+nav span{display:block;font-size:19px;margin-bottom:4px}
+
+.page{display:none}.page.active{display:block}
+
+.primary{border:0;border-radius:24px;background:var(--green);color:white;padding:13px 19px;margin-top:14px}
+
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffefa;font:14px Arial;color:var(--ink);resize:vertical}
+
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+
+@media(max-width:420px){h1{font-size:33px}.grid{gap:9px}.tile{padding:15px}}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">NK BALANCE LAB</div>
+
+  <button class="lang" id="lang">EN</button>
+
+</header>
+
+<main>
+
+<section class="page active" id="home">
+
+  <div class="eyebrow" data-ru="ТВОЁ ПРОСТРАНСТВО БАЛАНСА" data-en="YOUR BALANCE SPACE">ТВОЁ ПРОСТРАНСТВО БАЛАНСА</div>
+
+  <h1 data-ru="Добро пожаловать<br>в свой ритм." data-en="Welcome back<br>to your rhythm.">Добро пожаловать<br>в свой ритм.</h1>
+
+  <p class="subtitle" data-ru="Маленькие шаги. Осознанное движение. Забота о себе." data-en="Small steps. Mindful movement. Care for yourself.">Маленькие шаги. Осознанное движение. Забота о себе.</p>
+
+  <div class="hero">
+
+    <div class="eyebrow" data-ru="ТВОЙ ПУТЬ" data-en="YOUR JOURNEY">ТВОЙ ПУТЬ</div>
+
+    <div class="number"><span id="days">1</span></div>
+
+    <div data-ru="день заботы о себе" data-en="day of self-care">день заботы о себе</div>
+
+    <div class="progress"><span id="bar"></span></div>
+
+    <p class="small"><span id="done">0</span> / 3 <span data-ru="привычки отмечены сегодня" data-en="habits completed today">привычки отмечены сегодня</span></p>
+
+  </div>
+
+  <h2 class="section-title" data-ru="Твоё пространство" data-en="Your space">Твоё пространство</h2>
+
+  <div class="grid">
+
+    <div class="tile"><div class="symbol">✧</div><h3 data-ru="Движение" data-en="Movement">Движение</h3><p data-ru="Тренировки и практика" data-en="Workouts and practice">Тренировки и практика</p></div>
+
+    <div class="tile"><div class="symbol">♡</div><h3 data-ru="Питание" data-en="Nutrition">Питание</h3><p data-ru="Баланс и осознанность" data-en="Balance and mindfulness">Баланс и осознанность</p></div>
+
+    <div class="tile"><div class="symbol">◷</div><h3 data-ru="Прогресс" data-en="Progress">Прогресс</h3><p data-ru="Твой путь день за днём" data-en="Your journey, day by day">Твой путь день за днём</p></div>
+
+    <div class="tile"><div class="symbol">✿</div><h3 data-ru="Забота о себе" data-en="Self-care">Забота о себе</h3><p data-ru="Время для себя" data-en="Time for yourself">Время для себя</p></div>
+
+  </div>
+
+</section>
+
+<section class="page" id="workouts">
+
+  <div class="eyebrow">NK BALANCE LAB</div>
+
+  <h1 data-ru="Библиотека тренировок" data-en="Workout library">Библиотека тренировок</h1>
+
+  <p class="subtitle" data-ru="Выбирай практику под своё настроение и самочувствие." data-en="Choose a practice for your mood and energy.">Выбирай практику под своё настроение и самочувствие.</p>
+
+  <div class="panel">
+
+    <div class="task"><input type="checkbox" class="habit"><label data-ru="Пилатес — мягкое пробуждение" data-en="Pilates — gentle awakening">Пилатес — мягкое пробуждение</label></div>
+
+    <div class="task"><input type="checkbox" class="habit"><label data-ru="Мобильность и растяжка" data-en="Mobility and stretching">Мобильность и растяжка</label></div>
+
+    <div class="task"><input type="checkbox" class="habit"><label data-ru="Сильный центр тела" data-en="Strong core">Сильный центр тела</label></div>
+
+    <p class="small" data-ru="Здесь появятся твои видео тренировок." data-en="Your workout videos will appear here.">Здесь появятся твои видео тренировок.</p>
+
+  </div>
+
+</section>
+
+<section class="page" id="nutrition">
+
+  <div class="eyebrow">DAILY BALANCE</div>
+
+  <h1 data-ru="Дневник питания" data-en="Nutrition journal">Дневник питания</h1>
+
+  <p class="subtitle" data-ru="Без строгих правил. С вниманием к себе." data-en="No strict rules. Just mindful care.">Без строгих правил. С вниманием к себе.</p>
+
+  <div class="panel">
+
+    <h3 data-ru="Как прошёл твой день?" data-en="How was your day?">Как прошёл твой день?</h3>
+
+    <textarea id="food" placeholder="Запиши свои наблюдения..."></textarea>
+
+    <button class="primary" id="saveFood" data-ru="Сохранить заметку" data-en="Save note">Сохранить заметку</button>
+
+    <p class="small" id="saved"></p>
+
+  </div>
+
+  <div class="panel">
+
+    <div class="task"><input type="checkbox" class="habit"><label data-ru="Я уделила внимание своему питанию" data-en="I paid attention to my nutrition">Я уделила внимание своему питанию</label></div>
+
+  </div>
+
+</section>
+
+<section class="page" id="progress">
+
+  <div class="eyebrow">YOUR PROGRESS</div>
+
+  <h1 data-ru="Твой прогресс" data-en="Your progress">Твой прогресс</h1>
+
+  <div class="hero">
+
+    <div class="eyebrow" data-ru="СЕГОДНЯ" data-en="TODAY">СЕГОДНЯ</div>
+
+    <div class="number"><span id="percent">0</span>%</div>
+
+    <div data-ru="твоих привычек выполнено" data-en="of your habits completed">твоих привычек выполнено</div>
+
+    <div class="progress"><span id="bar2"></span></div>
+
+  </div>
+
+  <div class="panel">
+
+    <h3 data-ru="Напоминание" data-en="A gentle reminder">Напоминание</h3>
+
+    <p class="subtitle" data-ru="Тебе не нужно быть идеальной. Важно возвращаться к себе и своему ритму." data-en="You don't need to be perfect. Just return to yourself and your rhythm.">Тебе не нужно быть идеальной. Важно возвращаться к себе и своему ритму.</p>
+
+  </div>
+
+</section>
+
+</main>
+
+<nav>
+
+  <button class="active" data-page="home"><span>⌂</span><span data-ru="Главная" data-en="Home">Главная</span></button>
+
+  <button data-page="workouts"><span>✧</span><span data-ru="Тренировки" data-en="Workouts">Тренировки</span></button>
+
+  <button data-page="nutrition"><span>♡</span><span data-ru="Питание" data-en="Nutrition">Питание</span></button>
+
+  <button data-page="progress"><span>◷</span><span data-ru="Прогресс" data-en="Progress">Прогресс</span></button>
+
+</nav>
+
+<script>
+
+const $=s=>document.querySelector(s);
+
+const checks=[...document.querySelectorAll('.habit')];
+
+let lang='ru';
+
+function update(){
+
+ const done=checks.filter(x=>x.checked).length;
+
+ const pct=Math.round(done/3*100);
+
+ $('#done').textContent=done;$('#percent').textContent=pct;
+
+ $('#bar').style.width=pct+'%';$('#bar2').style.width=pct+'%';
+
+ localStorage.setItem('nk-habits',JSON.stringify(checks.map(x=>x.checked)));
+
+}
+
+try{const saved=JSON.parse(localStorage.getItem('nk-habits')||'[]');checks.forEach((x,i)=>x.checked=!!saved[i]);}catch(e){}
+
+checks.forEach(x=>x.addEventListener('change',update));update();
+
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{
+
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+ btn.classList.add('active');$('#'+btn.dataset.page).classList.add('active');
+
+ window.scrollTo(0,0);
+
+}));
+
+$('#lang').addEventListener('click',()=>{
+
+ lang=lang==='ru'?'en':'ru';$('#lang').textContent=lang==='ru'?'EN':'RU';
+
+ document.querySelectorAll('[data-ru]').forEach(el=>el.innerHTML=el.dataset[lang]);
+
+});
+
+$('#saveFood').addEventListener('click',()=>{
+
+ localStorage.setItem('nk-food',$('#food').value);
+
+ $('#saved').textContent=lang==='ru'?'Заметка сохранена на этом устройстве.':'Note saved on this device.';
+
+});
+
+$('#food').value=localStorage.getItem('nk-food')||'';
+
+const start=localStorage.getItem('nk-start')||new Date().toISOString().slice(0,10);
+
+localStorage.setItem('nk-start',start);
+
+const elapsed=Math.floor((new Date()-new Date(start+'T00:00:00'))/86400000)+1;
+
+$('#days').textContent=Math.max(1,elapsed);
+
+</script>
+
+</body>
+
+</html>
