@@ -239,7 +239,8 @@ textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:1
 const $=s=>document.querySelector(s);
 
 const checks=[...document.querySelectorAll('.habit')];
-
+const today=new Date().toISOString().slice(0,10);
+const habitsKey='nk-habits-'+today;
 let lang='ru';
 
 function update(){
